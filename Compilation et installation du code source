@@ -1,0 +1,29 @@
+#Étape1 : Préparation du systéme et des outils du développemnt
+cmd: sudo apt update && sudo apt install -y build-essential libpcre2-dev zlib1g-dev libssl-dev libexpat1-dev
+
+#Étape2 : Déplacement dans le dossier des sources et téléchargement d'Apache
+cmd: cd /usr/src/
+cmd: sudo wget https://archive-apache.org/dist/httpd/httpd-2.4.68.tar.gz
+
+#Étape3 : Décompresser l'archive
+cmd: sudo tar -zxvf httpd-2.4.68.tar.gz
+
+#Étape4 : Gestion manuelle(Installation,Décompression et Renommer) des dépendances APR dans le dossier "srclib" 
+cmd: cd /usr/src/httpd-2.4.68/srclib/
+cmd: sudo wget https://archive.apache.org/dist/apr/apr-1.7.4.tar.gz && sudo tar -xf apr-1.7.4.tar.gz && sudo mv apr-1.7.4 apr 
+cmd: sudo wget https://archive.apache.org/dist/apr/apr-util-1.6.3.tar.gz && sudo tar -xf apr-util-1.6.3.tar.gz && mv apr-util-1.6.3 apr-util
+
+#Étape5 : Configuration avec le chemin d'installation 
+cmd: cd /usr/src/httpd-2.4.68/ 
+cmd: chmod +x configure                (pérmission au système)
+cmd: sudo ./configure --prefix=/opt/apache --with-included-apr --enable-ssl --enable-so --enable-rewrite --enable-pcre --with-mpm=event 
+
+#Étape6 : Compilation du code source
+cmd: sudo make
+
+#Étape7 : Installation dans le dossier système
+cmd: sudo make install 
+
+#Étape8 : Pour Vérifier 
+cmd: /opt/apache/bin/httpd -V
+
