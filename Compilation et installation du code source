@@ -1,4 +1,4 @@
-#Étape1 : Préparation du systéme et des outils du développemnt
+#Étape1 : Préparation du système et des outils du développemnt
 cmd: sudo apt update && sudo apt install -y build-essential libpcre2-dev zlib1g-dev libssl-dev libexpat1-dev
 
 #Étape2 : Déplacement dans le dossier des sources et téléchargement d'Apache
